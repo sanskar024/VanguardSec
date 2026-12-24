@@ -65,7 +65,7 @@ def correlate(ctx):
                     "timeline": timeline,
                     "identities": sorted({r["principal"] for r in timeline}),
                     "services": sorted({r["resource"] for r in timeline}),
-                    "summary": " → ".join(
+                    "summary": " -> ".join(
                         f"{r['at']}s {r['action']}" for r in timeline
                     ),
                 }

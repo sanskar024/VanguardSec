@@ -5,7 +5,7 @@
 - [x] 3 Triage
 - [x] 4 Correlation
 - [x] 5 Approvals
-- [ ] 6 Verification
+- [x] 6 Verification
 - [ ] 7 Gateway
 - [ ] 8 Resilience
 - [ ] 9 Console
@@ -53,3 +53,10 @@ cure.py, postgres.sql, schema.sql, tests/test_5.py
 Concurrent reviewers compete for one transactional state transition. Only session revocation is tier one. Race, expiry and parameter checks passed.
 
 uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 6 passed in 2.05s. Next: 6.
+
+## 6 · Verify and reverse simulated containment
+correlate.py, tests/test_6.py, workflow.py
+
+Changed timeline arrow for Windows console. uv run python workflow.py demonstrated blocked deployment, scripted reviewer approval and rollback. Replay checks simulated access conditions in one transaction.
+
+uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 7 passed in 2.35s. Next: 7.
