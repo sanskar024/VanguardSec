@@ -4,7 +4,7 @@
 - [x] 2 Prevent
 - [x] 3 Triage
 - [x] 4 Correlation
-- [ ] 5 Approvals
+- [x] 5 Approvals
 - [ ] 6 Verification
 - [ ] 7 Gateway
 - [ ] 8 Resilience
@@ -46,3 +46,10 @@ correlate.py, postgres.sql, schema.sql, tests/test_4.py
 Four-stage chain is exact with noise present. Edges link ordered observations within 300 seconds. Cycles stop traversal.
 
 uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 5 passed in 1.92s. Next: 5.
+
+## 5 · Bind single-use reviews to revision and expiry
+cure.py, postgres.sql, schema.sql, tests/test_5.py
+
+Concurrent reviewers compete for one transactional state transition. Only session revocation is tier one. Race, expiry and parameter checks passed.
+
+uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 6 passed in 2.05s. Next: 6.
