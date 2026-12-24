@@ -2,7 +2,7 @@
 - [x] 0 Setup
 - [x] 1 Telemetry
 - [x] 2 Prevent
-- [ ] 3 Triage
+- [x] 3 Triage
 - [ ] 4 Correlation
 - [ ] 5 Approvals
 - [ ] 6 Verification
@@ -32,3 +32,10 @@ app.py, policy.rego, prevent.py, tests/test_2.py
 Missing module test then real OPA 1.4.2 CLI. Policy failure blocks requests. Scanner consumes normalized configuration.
 
 uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 3 passed in 1.27s. Next: 3.
+
+## 3 · Ground LangGraph triage in local evidence
+tests/conftest.py, tests/test_3.py, triage.py
+
+Started with missing triage module. Offline feature hashing avoids model downloads. Curated reference cards are illustrative, not live feeds.
+
+uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 4 passed in 5.30s. Next: 4.
