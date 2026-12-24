@@ -1,7 +1,7 @@
 # Build ledger
 - [x] 0 Setup
 - [x] 1 Telemetry
-- [ ] 2 Prevent
+- [x] 2 Prevent
 - [ ] 3 Triage
 - [ ] 4 Correlation
 - [ ] 5 Approvals
@@ -25,3 +25,10 @@ app.py, postgres.sql, schema.sql, store.py, tests/test_1.py
 Fixed parameter handling differences between PostgreSQL and SQLite. uv run python store.py seeded 10 records in local PostgreSQL. SQLite API tests use deterministic data.
 
 uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 2 passed in 0.90s. Next: 2.
+
+## 2 · Evaluate preventive rules with OPA
+app.py, policy.rego, prevent.py, tests/test_2.py
+
+Missing module test then real OPA 1.4.2 CLI. Policy failure blocks requests. Scanner consumes normalized configuration.
+
+uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 3 passed in 1.27s. Next: 3.

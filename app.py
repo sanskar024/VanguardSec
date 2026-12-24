@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from prevent import router as prevent_router
 from store import migrate, router
 
 app = FastAPI(title="VanguardSec")
@@ -17,3 +18,5 @@ def smoke(event: dict):
 
 app.include_router(router)
 migrate()
+
+app.include_router(prevent_router)
