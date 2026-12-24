@@ -8,7 +8,7 @@
 - [x] 6 Verification
 - [x] 7 Gateway
 - [x] 8 Resilience
-- [ ] 9 Console
+- [x] 9 Console
 - [ ] 10 Benchmarks
 - [ ] 11 Release
 
@@ -74,3 +74,10 @@ cure.py, postgres.sql, safety.py, schema.sql, tests/test_8.py, workflow.py
 Poisoned data stays visible for review. Auto actions require exact synthetic records and a transactional five-minute budget. Tested 80 bait alerts.
 
 uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 9 passed in 3.43s. Next: 9.
+
+## 9 · Ship React incident desk and instrument reviews
+.gitignore, app.py, console_api.py, desk.css, desk.spec.ts, desk.tsx, index.html, package-lock.json, package.json, playwright.config.ts, tests/test_9.py, tsconfig.json
+
+Initial endpoint returned 404. npm exec tsc, npm exec vite build and npm exec playwright test passed in Chrome including approval, rollback and 375px width. Server-configured reviewer represents one local operator. Traces retained in memory.
+
+uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 10 passed in 5.02s. Next: 10.

@@ -1,0 +1,1 @@
+{"compilerOptions":{"strict":true,"jsx":"react-jsx","module":"ESNext","target":"ES2022","moduleResolution":"bundler","noEmit":true,"skipLibCheck":true,"types":["vite/client"]},"include":["desk.tsx"]}
