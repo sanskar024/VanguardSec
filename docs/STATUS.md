@@ -3,7 +3,7 @@
 - [x] 1 Telemetry
 - [x] 2 Prevent
 - [x] 3 Triage
-- [ ] 4 Correlation
+- [x] 4 Correlation
 - [ ] 5 Approvals
 - [ ] 6 Verification
 - [ ] 7 Gateway
@@ -39,3 +39,10 @@ tests/conftest.py, tests/test_3.py, triage.py
 Started with missing triage module. Offline feature hashing avoids model downloads. Curated reference cards are illustrative, not live feeds.
 
 uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 4 passed in 5.30s. Next: 4.
+
+## 4 · Reconstruct bounded incident timelines
+correlate.py, postgres.sql, schema.sql, tests/test_4.py
+
+Four-stage chain is exact with noise present. Edges link ordered observations within 300 seconds. Cycles stop traversal.
+
+uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 5 passed in 1.92s. Next: 5.
