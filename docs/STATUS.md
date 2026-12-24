@@ -1,6 +1,6 @@
 # Build ledger
 - [x] 0 Setup
-- [ ] 1 Telemetry
+- [x] 1 Telemetry
 - [ ] 2 Prevent
 - [ ] 3 Triage
 - [ ] 4 Correlation
@@ -18,3 +18,10 @@
 Smoke test initially failed on missing app. Pinned 3.11 after FAISS wheel mismatch. Dry run returns a finding without writes. Docker engine offline.
 
 uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 1 passed in 0.99s. Next: 1.
+
+## 1 · Store tenant-scoped synthetic telemetry
+app.py, postgres.sql, schema.sql, store.py, tests/test_1.py
+
+Fixed parameter handling differences between PostgreSQL and SQLite. uv run python store.py seeded 10 records in local PostgreSQL. SQLite API tests use deterministic data.
+
+uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 2 passed in 0.90s. Next: 2.
