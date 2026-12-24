@@ -9,7 +9,7 @@
 - [x] 7 Gateway
 - [x] 8 Resilience
 - [x] 9 Console
-- [ ] 10 Benchmarks
+- [x] 10 Benchmarks
 - [ ] 11 Release
 
 ## 0 · Bootstrap local API
@@ -81,3 +81,10 @@ uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 9 pas
 Initial endpoint returned 404. npm exec tsc, npm exec vite build and npm exec playwright test passed in Chrome including approval, rollback and 375px width. Server-configured reviewer represents one local operator. Traces retained in memory.
 
 uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 10 passed in 5.02s. Next: 10.
+
+## 10 · Measure synthetic detection and transactional recovery
+benchmark.py, docs/bench.json, docs/bench.md, tests/test_10.py
+
+uv run python benchmark.py ran 60 tiny trials. Fixed Git revision capture before isolated environment changes. See docs/bench.md for synthetic results.
+
+uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 11 passed in 3.91s. Next: 11.
