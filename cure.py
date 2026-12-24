@@ -147,11 +147,13 @@ def approve(key, reviewer, reject=False):
 
 
 def plan(ctx):
+    from safety import safe
+
     out = []
     for chain in ctx["chains"]:
         last = chain["timeline"][-1]
         a = last["action"]
-        if a in mapping:
+        if a in mapping and safe(chain["timeline"]):
             target = last["principal"] if a == "bucket_read" else last["resource"]
             out.append(propose(chain["id"], mapping[a], target))
     return {"plans": out}

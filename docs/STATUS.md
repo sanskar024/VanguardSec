@@ -7,7 +7,7 @@
 - [x] 5 Approvals
 - [x] 6 Verification
 - [x] 7 Gateway
-- [ ] 8 Resilience
+- [x] 8 Resilience
 - [ ] 9 Console
 - [ ] 10 Benchmarks
 - [ ] 11 Release
@@ -67,3 +67,10 @@ docs/Aegis.md, gateway.py, tests/test_7.py, workflow.py
 FastAPI mock verified deny, pause and retry. No live gateway was available. Signed adapter contract documented in docs/Aegis.md.
 
 uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 8 passed in 2.52s. Next: 8.
+
+## 8 · Quarantine untrusted instructions and bound automatic responses
+cure.py, postgres.sql, safety.py, schema.sql, tests/test_8.py, workflow.py
+
+Poisoned data stays visible for review. Auto actions require exact synthetic records and a transactional five-minute budget. Tested 80 bait alerts.
+
+uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 9 passed in 3.43s. Next: 9.

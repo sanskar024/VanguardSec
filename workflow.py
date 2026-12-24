@@ -45,6 +45,9 @@ def execute(key, fail=False, crash=False):
             (rev, before) == (p["revision"], p["before"])
             and exposed(p["playbook"], before)
         )
+        from safety import authorize
+
+        authorize(q, p)
         save(q, p, "executing")
         write(q, p, rev, p["after"])
         if crash:
