@@ -6,7 +6,7 @@
 - [x] 4 Correlation
 - [x] 5 Approvals
 - [x] 6 Verification
-- [ ] 7 Gateway
+- [x] 7 Gateway
 - [ ] 8 Resilience
 - [ ] 9 Console
 - [ ] 10 Benchmarks
@@ -60,3 +60,10 @@ correlate.py, tests/test_6.py, workflow.py
 Changed timeline arrow for Windows console. uv run python workflow.py demonstrated blocked deployment, scripted reviewer approval and rollback. Replay checks simulated access conditions in one transaction.
 
 uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 7 passed in 2.35s. Next: 7.
+
+## 7 · Enforce gateway decisions before local execution
+docs/Aegis.md, gateway.py, tests/test_7.py, workflow.py
+
+FastAPI mock verified deny, pause and retry. No live gateway was available. Signed adapter contract documented in docs/Aegis.md.
+
+uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 8 passed in 2.52s. Next: 8.

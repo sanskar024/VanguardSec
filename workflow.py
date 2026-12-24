@@ -5,6 +5,7 @@ from pathlib import Path
 
 from correlate import correlate
 from cure import approve, get, plan, require, resource, save, validate
+from gateway import dispatch
 from prevent import Config, gate
 from store import Event, db, generate, ingest, migrate, state, tenant
 from triage import classify, pipeline
@@ -83,7 +84,7 @@ def respond(ctx):
             approve(p["id"], "auto")
         elif p["status"] != "approved":
             continue
-        results.append(execute(p["id"]))
+        results.append(dispatch(p["id"]))
     return {"results": results}
 
 
