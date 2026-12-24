@@ -10,7 +10,7 @@
 - [x] 8 Resilience
 - [x] 9 Console
 - [x] 10 Benchmarks
-- [ ] 11 Release
+- [x] 11 Release
 
 ## 0 · Bootstrap local API
 .gitignore, .python-version, README.md, app.py, docs/BUILD.md, docs/STATUS.md, pyproject.toml, tests/test_0.py, uv.lock
@@ -88,3 +88,8 @@ benchmark.py, docs/bench.json, docs/bench.md, tests/test_10.py
 uv run python benchmark.py ran 60 tiny trials. Fixed Git revision capture before isolated environment changes. See docs/bench.md for synthetic results.
 
 uv run ruff format . / ruff check --fix . / uv run python -m pytest -q — 11 passed in 3.91s. Next: 11.
+
+## 11 · Release candidate
+README.md, SECURITY.md, docs/demo.md, docs/bench.*, setup_opa.py, pg_probe.py, rehearse.py, .github/workflows/check.yml, store.py, cure.py, prevent.py, safety.py, workflow.py and tests/test_11.py.
+
+A duplicate event could seed an unrelated resource. The release test failed before moving resource creation after the insert check. Fixed session and IP targeting. Local checks passed with uv run python rehearse.py (two installs, builds, 12 tests each and cleanup), uv run python pg_probe.py (PostgreSQL 17 with non-superuser), npm exec playwright test, uv pip check, npm audit --omit=dev and uv run python benchmark.py. OPA setup verifies the download digest. Live Aegis and WSL2 have not been exercised. See GitHub Actions for the remote Linux result.

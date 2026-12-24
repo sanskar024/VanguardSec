@@ -148,6 +148,15 @@ def ingest(event: Event):
             event.id,
             json.dumps(e),
         ).rowcount
+        if not inserted:
+            return {"inserted": False}
+        for target in {event.ip, event.principal, event.session}:
+            q(
+                "INSERT INTO resources VALUES(?,?,0,?) ON CONFLICT DO NOTHING",
+                tenant(),
+                target,
+                "{}",
+            )
         q(
             "INSERT INTO resources VALUES(?,?,0,?) ON CONFLICT DO NOTHING",
             tenant(),

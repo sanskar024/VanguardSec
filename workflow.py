@@ -3,7 +3,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from correlate import correlate
+from correlate import correlate, detect
 from cure import approve, get, plan, require, resource, save, validate
 from gateway import dispatch
 from prevent import Config, gate
@@ -116,5 +116,15 @@ if __name__ == "__main__":
         os.environ["LAB_DB"] = str(Path(d) / "demo.db")
         result = demo()
         print(result["prevention"]["decision"], result["timeline"])
+        print(
+            "Untrusted tool evidence: held for manual review"
+            if not any(
+                p["incident"] == "42-8"
+                for p in plan(detect.invoke({"events": state(tenant())["events"]}))[
+                    "plans"
+                ]
+            )
+            else "Unexpected proposal"
+        )
         for p in result["results"]:
             print(p["playbook"], p["status"])

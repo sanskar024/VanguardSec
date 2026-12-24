@@ -41,7 +41,7 @@ def authorize(q, p):
     event = json.loads(row[0])
     if (
         event not in generate()
-        or event["principal"] != p["target"]
+        or event["session"] != p["target"]
         or event["action"] != "session_loss"
     ):
         raise HTTPException(409, "Unconfirmed signal")

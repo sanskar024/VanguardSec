@@ -1,0 +1,30 @@
+name: Verify VanguardSec
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pipx install uv==0.13.9
+      - run: uv sync --locked
+      - run: uv pip check
+      - run: uv run python setup_opa.py
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run python -m pytest -q
+      - run: uv run python workflow.py && uv run python benchmark.py
+      - run: npm ci && npm audit --omit=dev --audit-level=high
+      - run: npm exec tsc && npm exec vite build && npm exec playwright test
+      - name: Non-superuser PostgreSQL
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres createuser "$USER"
+          sudo -u postgres createdb -O "$USER" lab
+          LAB_DB=postgresql:///lab uv run python pg_probe.py

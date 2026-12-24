@@ -43,7 +43,11 @@ def gate(config: Config):
     data["untrusted"] = {"text": "".join(c for c in config.text if c.isprintable())}
     try:
         binary = os.getenv("OPA_BIN") or (
-            ".local/opa.exe" if Path(".local/opa.exe").exists() else "opa"
+            ".local/opa.exe"
+            if Path(".local/opa.exe").exists()
+            else ".local/opa"
+            if Path(".local/opa").exists()
+            else "opa"
         )
         result = subprocess.run(
             [

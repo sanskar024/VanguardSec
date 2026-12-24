@@ -154,7 +154,14 @@ def plan(ctx):
         last = chain["timeline"][-1]
         a = last["action"]
         if a in mapping and safe(chain["timeline"]):
-            target = last["principal"] if a == "bucket_read" else last["resource"]
+            target = last[
+                {
+                    "bucket_read": "principal",
+                    "role_grant": "principal",
+                    "export_spike": "ip",
+                    "session_loss": "session",
+                }.get(a, "resource")
+            ]
             out.append(propose(chain["id"], mapping[a], target))
     return {"plans": out}
 
